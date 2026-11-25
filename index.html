@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TeamField: Reinforcement Learning for Humanoid Teams with Cooperative Motion Fields</title>
+  <meta name="description" content="TeamField models a carried object and all humanoids carrying it as one rigid body, plans the team's translation and rotation through collision-free space, and trains a shared policy to follow per-humanoid velocity commands. With CarryBench, a benchmark for cooperative carrying through narrow passages, sharp corners, and clutter.">
+
+  <!-- Link previews. After deploying, replace the two image paths with absolute URLs
+       (e.g. https://<user>.github.io/TeamField/static/images/og.jpg): most sites ignore relative ones. -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="TeamField: Reinforcement Learning for Humanoid Teams with Cooperative Motion Fields">
+  <meta property="og:description" content="Whole-team guidance for humanoid teams carrying an object through narrow passages, sharp corners, and cluttered environments.">
+  <meta property="og:image" content="static/images/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="static/images/og.jpg">
+
+  <link rel="icon" href="static/images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="static/css/style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '\\(', right: '\\)', display: false}], throwOnError: false});"></script>
+  <script defer src="static/js/main.js"></script>
+</head>
+<body id="top">
+
+<nav class="topnav" id="topnav" aria-label="Sections">
+  <div class="container">
+    <a class="brand" href="#top">Team<span>Field</span></a>
+    <div class="navlinks">
+      <a href="#videos">Videos</a>
+      <a href="#method">Method</a>
+      <a href="#carrybench">CarryBench</a>
+      <a href="#results">Results</a>
+      <a href="#bibtex">BibTeX</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ======================= Title ======================= -->
+<header class="hero" id="hero">
+  <div class="container">
+    <h1><span class="name">TeamField</span>: Reinforcement Learning for Humanoid Teams with Cooperative Motion Fields</h1>
+
+    <!-- EDIT: venue line, added only once the paper is accepted, e.g. <p class="venue">Venue 2027</p> -->
+
+    <!-- EDIT: authors and affiliations -->
+    <p class="authors">
+      <span class="author"><a href="#">First Author</a><sup>1</sup></span>
+      <span class="author"><a href="#">Second Author</a><sup>1</sup></span>
+      <span class="author"><a href="#">Third Author</a><sup>1,2</sup></span>
+    </p>
+    <p class="affils">
+      <span><sup>1</sup>Institution One</span>
+      <span><sup>2</sup>Institution Two</span>
+    </p>
+
+    <nav class="links" aria-label="Resources">
+      <!-- EDIT: when a link exists, replace <span class="btn is-soon">...</span> with <a class="btn" href="URL">...</a> -->
+      <span class="btn is-soon" title="Coming soon">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.5V9h5.5L13 3.5zM8 13h8v1.6H8V13zm0 3.4h8V18H8v-1.6z"/></svg>
+        Paper <span class="soon">soon</span>
+      </span>
+      <span class="btn is-soon" title="Coming soon">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm1 4v2h12V7H6zm0 4v2h12v-2H6zm0 4v2h8v-2H6z"/></svg>
+        Supplementary <span class="soon">soon</span>
+      </span>
+      <a class="btn" href="#videos">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 18.5v-13zM10 8.2v7.6L16 12l-6-3.8z"/></svg>
+        Videos
+      </a>
+      <span class="btn is-soon" title="Coming soon">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        Code <span class="soon">soon</span>
+      </span>
+      <span class="btn is-soon" title="Coming soon">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c4.97 0 9 1.79 9 4v12c0 2.21-4.03 4-9 4s-9-1.79-9-4V6c0-2.21 4.03-4 9-4zm7 6.6C17.4 9.48 14.86 10 12 10s-5.4-.52-7-1.4V12c0 .9 2.9 2.4 7 2.4s7-1.5 7-2.4V8.6zm0 6C17.4 15.48 14.86 16 12 16s-5.4-.52-7-1.4V18c0 .9 2.9 2.4 7 2.4s7-1.5 7-2.4v-3.4z"/></svg>
+        CarryBench <span class="soon">soon</span>
+      </span>
+      <a class="btn" href="#bibtex">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5H5.5A2.5 2.5 0 0 0 3 7.5v3A2.5 2.5 0 0 1 .5 13 2.5 2.5 0 0 1 3 15.5v3A2.5 2.5 0 0 0 5.5 21H7v-2H5.5a.5.5 0 0 1-.5-.5v-3c0-1-.4-1.9-1-2.5.6-.6 1-1.5 1-2.5v-3a.5.5 0 0 1 .5-.5H7V5zm10 0h1.5A2.5 2.5 0 0 1 21 7.5v3a2.5 2.5 0 0 0 2.5 2.5A2.5 2.5 0 0 0 21 15.5v3a2.5 2.5 0 0 1-2.5 2.5H17v-2h1.5a.5.5 0 0 0 .5-.5v-3c0-1 .4-1.9 1-2.5-.6-.6-1-1.5-1-2.5v-3a.5.5 0 0 0-.5-.5H17V5z"/></svg>
+        BibTeX
+      </a>
+    </nav>
+  </div>
+</header>
+
+<!-- ======================= Teaser ======================= -->
+<section class="teaser" aria-label="Teaser">
+  <div class="container">
+    <figure class="figure">
+      <img src="static/images/teaser.jpg" width="2400" height="756" fetchpriority="high"
+           alt="Four methods carrying a table at a sharp corner (top) and around a corner (bottom). TeamHOI, HumanoidPF, and HOTICE touch a wall; TeamField turns the whole team and passes.">
+      <figcaption>
+        <strong>TeamField</strong> is a reinforcement learning framework for humanoid collaboration in challenging environments.
+        We show TeamField with prior methods in scenarios that require precise team motion.
+        By defining a novel team field and training a policy to follow it, TeamField coordinates movement and rotation across the entire team to avoid collisions.
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ======================= Abstract ======================= -->
+<section class="alt" id="abstract">
+  <div class="container prose abstract">
+    <h2 class="section-title">Abstract</h2>
+    <p>
+      As a human needs collaboration to complete challenging tasks, a humanoid also needs collaboration to expand its individual capabilities.
+      Despite its importance, such collaboration remains underexplored in challenging environments.
+      Existing methods focus on cooperation in open spaces or obstacle avoidance by a single humanoid.
+      We present <strong>TeamField</strong>, a reinforcement learning framework that orchestrates the motion of an entire humanoid team in challenging environments.
+      TeamField models the object and all humanoids as a single rigid body and introduces a novel field that jointly guides the team's translation and rotation toward the goal through collision-free space.
+      TeamField converts this motion into distinct commands for individual humanoids.
+      Through two-stage training, the policy first learns to follow diverse team commands in open space, then learns to execute TeamField's commands in cluttered environments.
+      To evaluate humanoid collaboration, we also introduce CarryBench, a benchmark for cooperative carrying through narrow passages, sharp corners, and cluttered environments.
+      TeamField outperforms existing methods on unseen layouts and course types, particularly in confined spaces that require precise team motion.
+    </p>
+  </div>
+</section>
+
+<!-- ======================= Videos ======================= -->
+<section id="videos">
+  <div class="container">
+    <h2 class="section-title">Videos</h2>
+    <p class="section-lead">
+      Each video shows TeamHOI, HumanoidPF, HOTICE, and TeamField on the same test episode.
+      A baseline's panel stops at its first contact. TeamField's panel shows Success when the team reaches the goal.
+      In all 22 videos, the three baselines make contact and TeamField reaches the goal without contact.
+    </p>
+
+    <div class="tabs" role="tablist" aria-label="Video categories" id="video-tabs"></div>
+    <p class="tab-desc" id="tab-desc"></p>
+
+    <div class="legend-row" aria-hidden="true">
+      <span class="key"><i style="background: var(--teamhoi)"></i>TeamHOI</span>
+      <span class="key"><i style="background: var(--hpf)"></i>HumanoidPF</span>
+      <span class="key"><i style="background: var(--hotice)"></i>HOTICE</span>
+      <span class="key"><i style="background: var(--tf)"></i>TeamField (Ours)</span>
+      <span class="key"><span class="pill contact">Contact</span> first contact</span>
+      <span class="key"><span class="pill success">Success</span> goal reached</span>
+    </div>
+
+    <div class="player">
+      <video id="player" controls muted playsinline loop preload="metadata"
+             poster="static/posters/ID_sharp.jpg" aria-describedby="video-desc">
+        <source src="static/videos/ID_sharp.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="video-caption" aria-live="polite">
+      <span class="vtitle" id="video-title">Sharp turn</span>
+      <span class="vtag" id="video-tag">In-domain test layout</span>
+      <span class="vdesc" id="video-desc">One corner with a turn angle between 95° and 155°.</span>
+    </div>
+
+    <div class="thumbs" id="thumbs" aria-label="Choose a video"></div>
+  </div>
+</section>
+
+<!-- ======================= Method ======================= -->
+<section class="alt" id="method">
+  <div class="container">
+    <h2 class="section-title">Method</h2>
+    <p class="section-lead">
+      TeamField defines a field that guides the team's movement and rotation based on the space occupied by the object and all humanoids.
+      It turns this guidance into a velocity command for each humanoid, which the policy learns to follow.
+    </p>
+
+    <div class="split">
+      <div>
+        <h3 class="sub-title">Why guide the whole team?</h3>
+        <p>
+          <strong>Safe space for the entire team.</strong>
+          Even when the object fits through a narrow passage, the humanoids carrying it still risk hitting the walls,
+          and whether the team fits depends on how it is oriented.
+          Guidance at individual body points is not enough to assess safe passage for the entire team.
+        </p>
+        <p>
+          <strong>From team motion to individual motions.</strong>
+          At a sharp corner, the outer humanoids need to travel farther than the inner ones,
+          so each humanoid needs a different motion command based on its position.
+        </p>
+        <p>
+          A waypoint tells the team where to go, but not which direction the entire team should face in a narrow passage or how to turn at a corner.
+          Existing methods exhibit large changes in object heading on straight paths,
+          and the change in object heading does not closely match the corner angle.
+        </p>
+      </div>
+      <figure class="figure">
+        <img src="static/images/heading.jpg" width="1300" height="1069" loading="lazy" decoding="async"
+             alt="(a) Guidance before a left corner for TeamHOI, HOTICE and TeamField. (b) Heading change over five metres of straight route. (c) Turn divided by corner angle for left and right corners.">
+        <figcaption>
+          <strong>Effect of guidance on the table's heading.</strong>
+          Fine-tuned with a waypoint (TeamHOI) or point fields (HOTICE), teams let the table drift clockwise (b) and turn the wrong way at left corners (c).
+          Medians and middle halves, in-domain test set.
+        </figcaption>
+      </figure>
+    </div>
+
+    <h3 class="sub-title" style="margin-top: 64px">Overview</h3>
+    <figure class="figure framed">
+      <img src="static/images/overview.jpg" width="2400" height="973" loading="lazy" decoding="async"
+           alt="Overview of TeamField: (a) team footprint, (b) free configurations at several headings, (c) cost-to-go over the course, (d) the twist at the team's configuration and the humanoids' velocity commands, (e) Stage 1 command skills in open space, (f) Stage 2 TeamField commands in a cluttered course, (g) policy inputs.">
+      <figcaption>
+        <strong>Overview of TeamField.</strong>
+        Once per environment, TeamField finds the free configurations \((x, y, \theta)\) of the measured team footprint \(\mathcal{F}\) (a, b) and their cost-to-go \(D\) (c).
+        At every control step, its steepest descent at the team's configuration is a twist of the object, shared among the humanoids as velocity commands (d).
+        The policy learns to follow them in two stages (e, f) with new inputs (g).
+      </figcaption>
+    </figure>
+
+    <div class="steps">
+      <article class="step">
+        <span class="when">once per map</span>
+        <div class="num">1</div>
+        <h4>Team configuration space</h4>
+        <p>
+          The object and all humanoids carrying it are modeled as one rigid body with configuration \(q = (x, y, \theta)\).
+          Its shape is the team footprint \(\mathcal{F}\), estimated from the areas the humanoids' bodies occupy while the pretrained policy carries the object.
+        </p>
+        <p>
+          At each of \(N_\theta = 72\) headings, FFT-based correlation of the rotated footprint with the obstacle map gives the free configurations \(\mathcal{C}_{\mathrm{free}}\).
+          A passage that fits the object at any heading admits the whole team at only a few headings.
+        </p>
+      </article>
+      <article class="step">
+        <span class="when">once per map</span>
+        <div class="num">2</div>
+        <h4>Team cost-to-go</h4>
+        <p>Path length counts translation and rotation together, with \(\rho\) the team's radius of gyration:</p>
+        <div class="eq">$$ds^2 = dx^2 + dy^2 + \rho^2\, d\theta^2.$$</div>
+        <p>
+          A clearance cost \(f(q)\) keeps paths away from obstacles where there is room and lets them pass through narrow feasible gaps.
+          The cost-to-go \(D\) solves the eikonal equation
+        </p>
+        <div class="eq">$$\|\nabla D(q)\|_{G^{-1}} = f(q) \ \ \text{in } \mathcal{C}_{\mathrm{free}},$$</div>
+        <p>with \(D = 0\) at the goal, solved once per environment with an iterative upwind solver.</p>
+      </article>
+      <article class="step">
+        <span class="when">every step</span>
+        <div class="num">3</div>
+        <h4>From team to commands</h4>
+        <p>At the team's configuration, the steepest descent of \(D\) is a twist of the object,</p>
+        <div class="eq">$$\xi^{\star} = (v^{\star}, \omega^{\star}) = -\frac{G^{-1}\nabla D(q)}{\|\nabla D(q)\|_{G^{-1}}},$$</div>
+        <p>
+          scaled to a nominal speed and a maximum turning rate to give \(\xi^c = (v^c, \omega^c)\).
+          Humanoid \(i\), at offset \(r_i\) from the object center, receives
+        </p>
+        <div class="eq">$$v_i^c = v^c + \omega^c J r_i,$$</div>
+        <p>so humanoids on the outside of a turn walk faster than those on the inside.</p>
+      </article>
+    </div>
+
+    <!-- interactive illustration of Eq. (5) -->
+    <div class="twist" id="twist">
+      <svg id="twist-svg" viewBox="0 0 520 420" role="img"
+           aria-label="Top view of a table carried by eight humanoids, with the team twist and each humanoid's velocity command drawn as arrows."></svg>
+      <div>
+        <h4>One team twist, eight commands</h4>
+        <p class="hint">Set the team's speed and turning rate. Each humanoid's command follows from its offset \(r_i\).</p>
+        <div class="control">
+          <label for="tw-v"><span>Forward speed \(v^c\)</span> <output id="tw-v-out">0.80 m/s</output></label>
+          <input type="range" id="tw-v" min="0" max="1.15" step="0.01" value="0.8">
+        </div>
+        <div class="control">
+          <label for="tw-w"><span>Turning rate \(\omega^c\)</span> <output id="tw-w-out">+25 °/s</output></label>
+          <input type="range" id="tw-w" min="-40" max="40" step="1" value="25">
+        </div>
+        <div class="presets" role="group" aria-label="Examples">
+          <button class="preset" type="button" data-v="1.15" data-w="0">Walk straight</button>
+          <button class="preset" type="button" data-v="0.35" data-w="0">Walk slowly</button>
+          <button class="preset" type="button" data-v="0.8" data-w="25">Walk and turn</button>
+          <button class="preset" type="button" data-v="0" data-w="40">Turn in place</button>
+        </div>
+        <p class="readout" id="tw-readout"></p>
+        <div class="twist-legend" aria-hidden="true">
+          <span class="k"><span class="line" style="background: var(--cmd-team)"></span>team twist \(\xi^c\)</span>
+          <span class="k"><span class="line" style="background: var(--cmd-human)"></span>humanoid commands \(v_i^c\)</span>
+          <span class="k"><span class="line" style="background: #9AA3B2"></span>table in 1.5 s</span>
+        </div>
+      </div>
+      <p class="twist-cap">
+        Schematic top view, forward is up. The offsets \(r_i\) are illustrative. Ranges follow the paper's settings,
+        \(v_{\mathrm{nom}} = 1.15\) m/s and \(\omega_{\max} = 40\) °/s. Straight arrows show one second of motion.
+        The red arc shows the turning direction and grows with the turning rate.
+      </p>
+    </div>
+
+    <h3 class="sub-title" style="margin-top: 64px">Learning to follow the commands</h3>
+    <p class="sub-lead">
+      The pretrained TeamHOI policy receives a waypoint but no command for how fast the team should move or turn.
+      We add the humanoid's velocity command \(v_i^c\), the team twist \(\xi^c\), the current object twist \(\xi\), and two obstacle urgencies \(u_i, u\)
+      to its self and object tokens. Their weights start at zero, so training begins from the pretrained behavior.
+    </p>
+    <div class="eq" style="text-align: center">$$a_t \sim \pi\big(\,\cdot \mid \underbrace{p_t,\,u_i,\,v^c_i}_{\text{self}},\ \underbrace{o_t,\,u,\,\xi,\,\xi^c}_{\text{object}},\ w_t,\ m_t\big)$$</div>
+    <div class="stages">
+      <div class="stage">
+        <span class="tag">Stage 1</span>
+        <h4>Command skills in open space</h4>
+        <p>
+          With the object already lifted, the team follows sampled team commands: stopping, turning in place, straight walking, slow walking,
+          and turning while walking in any direction. Rewards track each humanoid's walking velocity and the object's turning rate.
+        </p>
+      </div>
+      <div class="stage">
+        <span class="tag">Stage 2</span>
+        <h4>TeamField commands in cluttered environments</h4>
+        <p>
+          The policy is fine-tuned on cluttered training courses with the commands TeamField computes at every control step.
+          A KL penalty toward the Stage 1 policy, applied only away from obstacles, preserves the learned gait and coordination.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= CarryBench ======================= -->
+<section id="carrybench">
+  <div class="container">
+    <h2 class="section-title">CarryBench</h2>
+    <p class="section-lead">A benchmark for cooperative carrying through narrow passages, sharp corners, and cluttered environments.</p>
+
+    <div class="prose">
+      <p>
+        Each layout is a single course from a start to a goal.
+        When traversing a corridor, TeamHOI's teams typically occupy a width of \(W = 2.51\) m.
+        Every narrow passage is \(W + 2m\) wide, leaving a margin \(m\) on each side, and every layout is certified passable for a rigid footprint of width \(W\).
+        With test margins from 0.20 to 0.40 m, a corridor is about as wide as the team footprint is long.
+      </p>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="value">8 + 4</div><div class="label">in-domain and out-of-domain course types</div></div>
+      <div class="stat"><div class="value">960</div><div class="label">training layouts</div></div>
+      <div class="stat"><div class="value">1,560</div><div class="label">in-domain test layouts, 6,240 episodes</div></div>
+      <div class="stat"><div class="value">1,722</div><div class="label">out-of-domain test layouts, 6,888 episodes</div></div>
+    </div>
+
+    <figure class="figure">
+      <img src="static/images/carrybench.jpg" width="2400" height="540" loading="lazy" decoding="async"
+           alt="One test layout for each of the eight in-domain course types (narrow corridor, turn, sharp turn, shift, gate, island, slalom, chicane) and the four out-of-domain types (double turn, blocks, pillars, zigzag).">
+      <figcaption>
+        <strong>Course families of CarryBench.</strong>
+        One test layout per in-domain course family and OOD course type, with the team placed on its route.
+        A hallway has a block on one wall (shift), on both (gate), a free-standing one (island), or two on opposite walls, far apart (slalom) or close (chicane).
+      </figcaption>
+    </figure>
+
+    <div class="prose" style="margin-top: 30px">
+      <p>
+        <strong>Indoor scenes.</strong>
+        We also evaluate on unseen indoor scenes from ProcTHOR-10K, enlarged by 2.5 and 3 to accommodate the team, and from InteriorGS, at its original size and enlarged by 2.
+        Start-goal pairs have geodesic distances from 8 to 30 m, and every tested episode is certified team-passable.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= Results ======================= -->
+<section class="alt" id="results">
+  <div class="container">
+    <h2 class="section-title">Results</h2>
+    <p class="section-lead">
+      SR is the contact-free success rate: the object must reach within 3 cm of the goal in the time limit,
+      with no contact during navigation or the 5 s after arrival.
+      Contact occurs when a body or table point stays within 1 cm of an obstacle for two steps.
+    </p>
+
+    <h3 class="sub-title">CarryBench</h3>
+    <p class="sub-lead">
+      TeamHOI<sub>pre</sub> is the released TeamHOI policy. TeamHOI fine-tunes it with waypoint guidance and contact penalties.
+      HumanoidPF and HOTICE adapt point-field guidance to the carrying team. All fine-tuned methods share the base reward, the KL penalty,
+      the training courses, 4000 training epochs, and checkpoint selection. TeamField achieves a success rate above 99% on both test sets.
+    </p>
+    <div class="chart-legend" id="legend-main"></div>
+    <div class="chart-grid" id="chart-carrybench"></div>
+
+    <div class="table-wrap">
+      <table class="results">
+        <caption>
+          <strong>Comparison on the CarryBench test sets.</strong>
+          SR is the contact-free success rate (%), averaged over course families, and \(d\) the distance to the goal (m), at the first contact if any.
+          Contact and \(t_{\mathrm{coop}}\) are in %, and jerk is in m/s³. Fine-tuned methods report mean ± std over three seeds.
+        </caption>
+        <thead>
+          <tr class="group">
+            <th rowspan="2">Method</th><th rowspan="2" class="tl">Guidance</th>
+            <th colspan="2" class="sep">In-Domain test</th><th colspan="2" class="sep">Out-Of-Domain test</th><th colspan="3" class="sep">In-Domain test</th>
+          </tr>
+          <tr>
+            <th class="sep">SR ↑</th><th>\(d\) ↓</th><th class="sep">SR ↑</th><th>\(d\) ↓</th><th class="sep">Contact ↓</th><th>\(t_{\mathrm{coop}}\) ↑</th><th>Jerk ↓</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="mdot" style="background: var(--pre)"></span>TeamHOI<sub>pre</sub></td><td class="tl">waypoint</td>
+            <td class="sep">75.1</td><td>2.64</td><td class="sep">69.0</td><td>2.73</td><td class="sep">26.6</td><td>93.1</td><td>41.5</td></tr>
+          <tr><td><span class="mdot" style="background: var(--teamhoi)"></span>TeamHOI</td><td class="tl">waypoint</td>
+            <td class="sep">79.6<span class="pm">±5.0</span></td><td>2.12<span class="pm">±0.64</span></td><td class="sep">71.2<span class="pm">±4.5</span></td><td>2.62<span class="pm">±0.50</span></td>
+            <td class="sep">24.5<span class="pm">±5.1</span></td><td>96.7<span class="pm">±0.2</span></td><td>36.1<span class="pm">±0.3</span></td></tr>
+          <tr><td><span class="mdot" style="background: var(--hpf)"></span>HumanoidPF</td><td class="tl">point fields, per humanoid</td>
+            <td class="sep">85.1<span class="pm">±1.3</span></td><td>1.49<span class="pm">±0.17</span></td><td class="sep">79.2<span class="pm">±1.6</span></td><td>1.63<span class="pm">±0.02</span></td>
+            <td class="sep">17.3<span class="pm">±1.0</span></td><td>96.2<span class="pm">±0.7</span></td><td>32.4<span class="pm">±0.6</span></td></tr>
+          <tr><td><span class="mdot" style="background: var(--hotice)"></span>HOTICE</td><td class="tl">point fields, per team</td>
+            <td class="sep">87.4<span class="pm">±1.1</span></td><td>1.30<span class="pm">±0.09</span></td><td class="sep">83.5<span class="pm">±1.6</span></td><td>1.48<span class="pm">±0.13</span></td>
+            <td class="sep">15.2<span class="pm">±1.2</span></td><td>96.5<span class="pm">±0.4</span></td><td>31.2<span class="pm">±0.6</span></td></tr>
+          <tr class="ours"><td><span class="mdot" style="background: var(--tf)"></span><strong>TeamField (Ours)</strong></td><td class="tl">team commands</td>
+            <td class="sep best">99.5<span class="pm">±0.1</span></td><td class="best">0.06<span class="pm">±0.01</span></td><td class="sep best">99.3<span class="pm">±0.1</span></td><td class="best">0.07<span class="pm">±0.01</span></td>
+            <td class="sep best">0.4<span class="pm">±0.0</span></td><td class="best">99.0<span class="pm">±0.3</span></td><td class="best">26.0<span class="pm">±0.2</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub-title">Indoor scenes from public datasets</h3>
+    <p class="sub-lead">
+      On unseen ProcTHOR-10K and InteriorGS scenes, TeamField improves the success rate by 22.1 to 38.4 percentage points over the best baseline in each setting.
+    </p>
+    <div class="chart-grid four" id="chart-indoor"></div>
+    <button class="toggle-table" type="button" aria-expanded="false" aria-controls="table-indoor">Show as table</button>
+    <div class="table-wrap" id="table-indoor" hidden>
+      <table class="results">
+        <caption>
+          <strong>Comparison on indoor scenes from public datasets.</strong>
+          SR (%) on test sets built from ProcTHOR-10K houses enlarged by 2.5 and 3 and from InteriorGS scenes at their original size and enlarged by 2,
+          all unseen in training, with the number of test layout pairs in parentheses.
+        </caption>
+        <thead>
+          <tr><th>Method</th><th>ProcTHOR-10K ×2.5 (917)</th><th>ProcTHOR-10K ×3 (960)</th><th>InteriorGS ×1 (61)</th><th>InteriorGS ×2 (220)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="mdot" style="background: var(--pre)"></span>TeamHOI<sub>pre</sub></td><td>52.1</td><td>64.6</td><td>69.7</td><td>64.9</td></tr>
+          <tr><td><span class="mdot" style="background: var(--teamhoi)"></span>TeamHOI</td><td>53.1</td><td>66.5</td><td>69.3</td><td>67.9</td></tr>
+          <tr><td><span class="mdot" style="background: var(--hpf)"></span>HumanoidPF</td><td>56.6</td><td>73.1</td><td>69.5</td><td>68.0</td></tr>
+          <tr><td><span class="mdot" style="background: var(--hotice)"></span>HOTICE</td><td>56.0</td><td>69.0</td><td>73.0</td><td>71.5</td></tr>
+          <tr class="ours"><td><span class="mdot" style="background: var(--tf)"></span><strong>TeamField (Ours)</strong></td><td class="best">95.0</td><td class="best">97.8</td><td class="best">97.3</td><td class="best">93.6</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="two-figs">
+      <figure class="figure framed">
+        <img src="static/images/cmp_ood.jpg" width="1500" height="852" loading="lazy" decoding="async"
+             alt="HOTICE (top) and TeamField (bottom) on out-of-domain pillars, double turn and blocks layouts. HOTICE touches an obstacle in each; TeamField passes.">
+        <figcaption>
+          <strong>Comparison of HOTICE and TeamField on OOD test layouts.</strong>
+          HOTICE (top) turns the table between pillars and blocks and cuts the corner of the double turn, touching them (star).
+          TeamField (bottom) keeps a heading at which the team fits.
+        </figcaption>
+      </figure>
+      <figure class="figure framed">
+        <img src="static/images/cmp_indoor.jpg" width="1500" height="711" loading="lazy" decoding="async"
+             alt="HOTICE (left) and TeamField (right) in a ProcTHOR-10K house (top) and an InteriorGS scene (bottom). HOTICE touches furniture; TeamField passes.">
+        <figcaption>
+          <strong>Comparison of HOTICE (left) and TeamField (right) on indoor test scenes.</strong>
+          ProcTHOR-10K (top) and InteriorGS (bottom). HOTICE cuts a corner (top) or turns the table between pieces of furniture (bottom),
+          making contact with nearby obstacles (marked by stars), as all fine-tuned baselines do in these episodes.
+        </figcaption>
+      </figure>
+    </div>
+
+    <h3 class="sub-title">Other tables and team sizes</h3>
+    <p class="sub-lead">
+      Larger tables and four- or six-person teams, without retraining. TeamField recomputes the footprint \(\mathcal{F}\) for each geometry.
+      Planning a feasible table heading before a turn is more effective than independently avoiding obstacles at sampled points.
+    </p>
+    <div class="table-wrap">
+      <table class="results">
+        <caption>
+          <strong>Generalization to different table sizes and team sizes.</strong>
+          CarryBench ID/OOD SR (%) without retraining. Fine-tuned policies are trained only with eight humanoids and the 2.0×1.2 m table.
+        </caption>
+        <thead>
+          <tr class="group"><th rowspan="2">Method</th><th colspan="2" class="sep">Long table (3.0×1.2 m)</th><th colspan="2" class="sep">Large table (3.0×1.4 m)</th><th colspan="2" class="sep">Four humanoids</th><th colspan="2" class="sep">Six humanoids</th></tr>
+          <tr><th class="sep">ID</th><th>OOD</th><th class="sep">ID</th><th>OOD</th><th class="sep">ID</th><th>OOD</th><th class="sep">ID</th><th>OOD</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="mdot" style="background: var(--pre)"></span>TeamHOI<sub>pre</sub></td><td class="sep">3.1</td><td>1.9</td><td class="sep">2.5</td><td>1.0</td><td class="sep">84.7</td><td>81.1</td><td class="sep">80.7</td><td>76.1</td></tr>
+          <tr><td><span class="mdot" style="background: var(--teamhoi)"></span>TeamHOI</td><td class="sep">3.7</td><td>2.4</td><td class="sep">2.4</td><td>1.5</td><td class="sep">80.3</td><td>74.6</td><td class="sep">77.8</td><td>70.6</td></tr>
+          <tr><td><span class="mdot" style="background: var(--hpf)"></span>HumanoidPF</td><td class="sep">3.0</td><td>1.9</td><td class="sep">3.0</td><td>1.8</td><td class="sep">80.0</td><td>74.6</td><td class="sep">84.6</td><td>79.6</td></tr>
+          <tr><td><span class="mdot" style="background: var(--hotice)"></span>HOTICE</td><td class="sep">8.5</td><td>4.7</td><td class="sep">8.5</td><td>3.9</td><td class="sep">84.2</td><td>81.0</td><td class="sep">88.0</td><td>83.7</td></tr>
+          <tr class="ours"><td><span class="mdot" style="background: var(--tf)"></span><strong>TeamField (Ours)</strong></td><td class="sep best">94.7</td><td class="best">91.3</td><td class="sep best">82.2</td><td class="best">75.8</td><td class="sep best">91.2</td><td class="best">90.2</td><td class="sep best">98.8</td><td class="best">98.5</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub-title">Ablation</h3>
+    <p class="sub-lead">
+      Trained directly in cluttered environments without Stage 1, waypoints and contact penalties alone reach 73.9% ID SR, whereas TeamField's team commands reach 98.0%.
+      Stage 1 further improves OOD success from 96.5% to 99.4%, and removing the command inputs after Stage 1 reduces performance.
+      Replacing the measured footprint \(\mathcal{F}\) with the table alone or a single fixed carrying arrangement slightly reduces success.
+    </p>
+    <div class="table-wrap" style="max-width: 760px; margin-inline: auto">
+      <table class="results center">
+        <caption><strong>Ablation of TeamField.</strong> Effects of team commands, training stages, and footprint representation.</caption>
+        <thead>
+          <tr><th>Team command</th><th>Team footprint</th><th>Stage 1</th><th>Stage 2</th><th class="sep">ID SR (%)</th><th>OOD SR (%)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="dash">–</td><td class="dash">–</td><td class="dash">–</td><td class="dash">–</td><td class="sep">75.1</td><td>69.0</td></tr>
+          <tr><td class="dash">–</td><td class="dash">–</td><td class="dash">–</td><td class="check">✓</td><td class="sep">73.9</td><td>66.2</td></tr>
+          <tr><td class="dash">–</td><td class="dash">–</td><td class="check">✓</td><td class="check">✓</td><td class="sep">62.9</td><td>55.5</td></tr>
+          <tr><td class="check">✓</td><td>\(\mathcal{F}\)</td><td class="check">✓</td><td class="dash">–</td><td class="sep">92.9</td><td>89.8</td></tr>
+          <tr><td class="check">✓</td><td>\(\mathcal{F}\)</td><td class="dash">–</td><td class="check">✓</td><td class="sep">98.0</td><td>96.5</td></tr>
+          <tr><td class="check">✓</td><td>table</td><td class="check">✓</td><td class="check">✓</td><td class="sep">97.7</td><td>98.0</td></tr>
+          <tr><td class="check">✓</td><td>arrangement</td><td class="check">✓</td><td class="check">✓</td><td class="sep">98.8</td><td>98.2</td></tr>
+          <tr class="ours"><td class="check">✓</td><td>\(\mathcal{F}\)</td><td class="check">✓</td><td class="check">✓</td><td class="sep best">99.6</td><td class="best">99.4</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= BibTeX ======================= -->
+<section id="bibtex">
+  <div class="container">
+    <h2 class="section-title">BibTeX</h2>
+    <p class="section-lead">The entry will be updated when the paper is public.</p>
+    <!-- EDIT: replace with the arXiv (later the proceedings) entry -->
+    <div class="bibtex-wrap">
+      <button class="copy" type="button" id="copy-bib">Copy</button>
+      <pre class="bibtex" id="bib">@article{teamfield2026,
+  title   = {TeamField: Reinforcement Learning for Humanoid Teams with Cooperative Motion Fields},
+  author  = {First Author and Second Author and Third Author},
+  journal = {arXiv preprint},
+  year    = {2026}
+}</pre>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>The layout of this page follows academic project pages such as <a href="https://nerfies.github.io">Nerfies</a>.</p>
+  </div>
+</footer>
+
+<div class="tooltip" id="tooltip" role="status" aria-live="polite"></div>
+</body>
+</html>
