@@ -11,11 +11,11 @@
 
 <p align="center">
   <b>Jinwoo Jang</b><sup>1</sup>&nbsp;&nbsp;
-  <b>Jaewon Lee</b><sup>1</sup>&nbsp;&nbsp;
-  <b>Mangyu Kong</b><sup>1</sup>&nbsp;&nbsp;
+  <a href="https://lee-jaewon.github.io/ljw_cv_page/"><b>Jaewon Lee</b></a><sup>1</sup>&nbsp;&nbsp;
+  <a href="https://kmk97.github.io/"><b>Mangyu Kong</b></a><sup>1</sup>&nbsp;&nbsp;
   <b>Minsu Jeon</b><sup>1</sup>&nbsp;&nbsp;
-  <b>HyungGi Jo</b><sup>2</sup>&nbsp;&nbsp;
-  <b>Euntai Kim</b><sup>1,*</sup><br>
+  <a href="https://sites.google.com/view/airlab-jbnu/home"><b>HyungGi Jo</b></a><sup>2</sup>&nbsp;&nbsp;
+  <a href="https://cilab.yonsei.ac.kr/"><b>Euntai Kim</b></a><sup>1,*</sup><br>
   <sup>1</sup>Yonsei University&nbsp;&nbsp;&nbsp;<sup>2</sup>Jeonbuk National University<br>
   <sup>*</sup>Corresponding author
 </p>
