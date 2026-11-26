@@ -38,11 +38,11 @@ Author names can link to homepages: wrap a name in `<a href="...">`. The link-pr
 
 ## Publish with GitHub Pages
 
-The repository `jinxxo-j/TeamField` starts private, with Pages off.
+The repository `jinxxo-j/TeamField` keeps this page on the `website` branch and the paper description, later the code, on `main`. It starts private, with Pages off.
 
-1. Push the finished page to `main`.
-2. In the repository, open Settings, then General, and under "Danger Zone" change the visibility to Public. The whole commit history becomes public with it.
-3. Open Settings, then Pages, and choose "Deploy from a branch" with `main` and `/ (root)`.
+1. Push the finished page to `website`.
+2. In the repository, open Settings, then General, and under "Danger Zone" change the visibility to Public. The whole history of both branches becomes public with it.
+3. Open Settings, then Pages, and choose "Deploy from a branch" with `website` and `/ (root)`.
 4. The page appears at `https://jinxxo-j.github.io/TeamField/` after a minute or two.
 
 The videos are about 81 MB in total, well below GitHub's limits (100 MB per file, 1 GB per Pages site).
