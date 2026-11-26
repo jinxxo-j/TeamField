@@ -8,7 +8,7 @@ Plain HTML, CSS and JavaScript with no build step, served as is by GitHub Pages.
 ```
 index.html              the page
 static/css/style.css    styles
-static/js/main.js       video gallery, twist illustration, result charts
+static/js/main.js       video gallery and result charts
 static/images/          figures (rendered from the paper's PDF figures), favicon, link-preview image og.jpg
 static/videos/          22 comparison videos (H.264, 1920x1080)
 static/posters/         one frame per video, shown before it plays

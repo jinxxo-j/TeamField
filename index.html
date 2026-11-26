@@ -266,41 +266,6 @@
       </article>
     </div>
 
-    <!-- interactive illustration of Eq. (5) -->
-    <div class="twist" id="twist">
-      <svg id="twist-svg" viewBox="0 0 520 420" role="img"
-           aria-label="Top view of a table carried by eight humanoids, with the team twist and each humanoid's velocity command drawn as arrows."></svg>
-      <div>
-        <h4>One team twist, eight commands</h4>
-        <p class="hint">Set the team's speed and turning rate. Each humanoid's command follows from its offset \(r_i\).</p>
-        <div class="control">
-          <label for="tw-v"><span>Forward speed \(v^c\)</span> <output id="tw-v-out">0.80 m/s</output></label>
-          <input type="range" id="tw-v" min="0" max="1.15" step="0.01" value="0.8">
-        </div>
-        <div class="control">
-          <label for="tw-w"><span>Turning rate \(\omega^c\)</span> <output id="tw-w-out">+25 °/s</output></label>
-          <input type="range" id="tw-w" min="-40" max="40" step="1" value="25">
-        </div>
-        <div class="presets" role="group" aria-label="Examples">
-          <button class="preset" type="button" data-v="1.15" data-w="0">Walk straight</button>
-          <button class="preset" type="button" data-v="0.35" data-w="0">Walk slowly</button>
-          <button class="preset" type="button" data-v="0.8" data-w="25">Walk and turn</button>
-          <button class="preset" type="button" data-v="0" data-w="40">Turn in place</button>
-        </div>
-        <p class="readout" id="tw-readout"></p>
-        <div class="twist-legend" aria-hidden="true">
-          <span class="k"><span class="line" style="background: var(--cmd-team)"></span>team twist \(\xi^c\)</span>
-          <span class="k"><span class="line" style="background: var(--cmd-human)"></span>humanoid commands \(v_i^c\)</span>
-          <span class="k"><span class="line" style="background: #9AA3B2"></span>table in 1.5 s</span>
-        </div>
-      </div>
-      <p class="twist-cap">
-        Schematic top view, forward is up. The offsets \(r_i\) are illustrative. Ranges follow the paper's settings,
-        \(v_{\mathrm{nom}} = 1.15\) m/s and \(\omega_{\max} = 40\) °/s. Straight arrows show one second of motion.
-        The red arc shows the turning direction and grows with the turning rate.
-      </p>
-    </div>
-
     <h3 class="sub-title" style="margin-top: 64px">Learning to follow the commands</h3>
     <p class="sub-lead">
       The pretrained TeamHOI policy receives a waypoint but no command for how fast the team should move or turn.
