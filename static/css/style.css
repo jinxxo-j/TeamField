@@ -103,12 +103,13 @@ section.alt { background: var(--soft); }
 .venue { font-size: 20px; font-weight: 700; color: var(--ink); margin: -6px 0 18px; }
 .authors { font-size: 19px; margin: 0 0 6px; line-height: 1.6; }
 .authors .author { white-space: nowrap; margin: 0 8px; }
-.authors sup, .affils sup { font-size: 12px; margin-left: 1px; }
+.authors sup, .affils sup, .footnote sup { font-size: 12px; margin-left: 1px; }
 .affils { color: var(--muted); font-size: 16px; margin: 0; }
 .affils span { margin: 0 10px; white-space: nowrap; }
 .footnote { color: var(--faint); font-size: 14px; margin: 4px 0 0; }
 
-.links { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 28px; }
+/* max-width splits the seven buttons into rows of four and three instead of leaving one or two alone */
+.links { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; max-width: 860px; margin: 28px auto 0; }
 .btn {
   display: inline-flex; align-items: center; gap: 8px;
   padding: 10px 18px; border-radius: 999px;

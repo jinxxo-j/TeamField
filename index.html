@@ -6,14 +6,15 @@
   <title>TeamField: Reinforcement Learning for Humanoid Teams with Cooperative Motion Fields</title>
   <meta name="description" content="TeamField models a carried object and all humanoids carrying it as one rigid body, plans the team's translation and rotation through collision-free space, and trains a shared policy to follow per-humanoid velocity commands. With CarryBench, a benchmark for cooperative carrying through narrow passages, sharp corners, and clutter.">
 
-  <!-- Link previews. After deploying, replace the two image paths with absolute URLs
-       (e.g. https://<user>.github.io/TeamField/static/images/og.jpg): most sites ignore relative ones. -->
+  <!-- Link previews. Most sites need absolute image URLs; these point at the GitHub Pages address
+       and must change if the page moves. -->
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jinxxo-j.github.io/TeamField/">
   <meta property="og:title" content="TeamField: Reinforcement Learning for Humanoid Teams with Cooperative Motion Fields">
   <meta property="og:description" content="Whole-team guidance for humanoid teams carrying an object through narrow passages, sharp corners, and cluttered environments.">
-  <meta property="og:image" content="static/images/og.jpg">
+  <meta property="og:image" content="https://jinxxo-j.github.io/TeamField/static/images/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="static/images/og.jpg">
+  <meta name="twitter:image" content="https://jinxxo-j.github.io/TeamField/static/images/og.jpg">
 
   <link rel="icon" href="static/images/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -46,24 +47,34 @@
   <div class="container">
     <h1><span class="name">TeamField</span>: Reinforcement Learning for Humanoid Teams with Cooperative Motion Fields</h1>
 
-    <!-- EDIT: venue line, added only once the paper is accepted, e.g. <p class="venue">Venue 2027</p> -->
+    <!-- EDIT: venue line, added only once the paper is accepted, e.g. <p class="venue">Venue 2027</p>;
+         at the same time remove the Paper button's "under review" badge below -->
 
-    <!-- EDIT: authors and affiliations -->
+    <!-- Authors and affiliations. To link a homepage, wrap the name: <a href="URL">Name</a> -->
     <p class="authors">
-      <span class="author"><a href="#">First Author</a><sup>1</sup></span>
-      <span class="author"><a href="#">Second Author</a><sup>1</sup></span>
-      <span class="author"><a href="#">Third Author</a><sup>1,2</sup></span>
+      <span class="author">Jinwoo Jang<sup>1</sup></span>
+      <span class="author">Jaewon Lee<sup>1</sup></span>
+      <span class="author">Mangyu Kong<sup>1</sup></span>
+      <span class="author">Minsu Jeon<sup>1</sup></span>
+      <span class="author">HyungGi Jo<sup>2</sup></span>
+      <span class="author">Euntai Kim<sup>1,*</sup></span>
     </p>
     <p class="affils">
-      <span><sup>1</sup>Institution One</span>
-      <span><sup>2</sup>Institution Two</span>
+      <span><sup>1</sup>Yonsei University</span>
+      <span><sup>2</sup>Jeonbuk National University</span>
     </p>
+    <p class="footnote"><sup>*</sup>Corresponding author</p>
 
     <nav class="links" aria-label="Resources">
-      <!-- EDIT: when a link exists, replace <span class="btn is-soon">...</span> with <a class="btn" href="URL">...</a> -->
-      <span class="btn is-soon" title="Coming soon">
+      <!-- EDIT: when a link exists, replace <span class="btn is-soon">...</span> with <a class="btn" href="URL">...</a>.
+           The Paper button keeps its "under review" badge (no venue named) until the paper is accepted. -->
+      <span class="btn is-soon" title="Under review">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.5V9h5.5L13 3.5zM8 13h8v1.6H8V13zm0 3.4h8V18H8v-1.6z"/></svg>
-        Paper <span class="soon">soon</span>
+        Paper <span class="soon">under review</span>
+      </span>
+      <span class="btn is-soon" title="Coming soon">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M3 4h18v4H3V4zm1 5h16v11H4V9zm5 3v2h6v-2H9z"/></svg>
+        arXiv <span class="soon">soon</span>
       </span>
       <span class="btn is-soon" title="Coming soon">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm1 4v2h12V7H6zm0 4v2h12v-2H6zm0 4v2h8v-2H6z"/></svg>
@@ -96,7 +107,7 @@
       <img src="static/images/teaser.jpg" width="2400" height="756" fetchpriority="high"
            alt="Four methods carrying a table at a sharp corner (top) and around a corner (bottom). TeamHOI, HumanoidPF, and HOTICE touch a wall; TeamField turns the whole team and passes.">
       <figcaption>
-        <strong>TeamField</strong> is a reinforcement learning framework for humanoid collaboration in challenging environments.
+        <strong>TeamField</strong> is the first reinforcement learning framework for humanoid collaboration in challenging environments.
         We show TeamField with prior methods in scenarios that require precise team motion.
         By defining a novel team field and training a policy to follow it, TeamField coordinates movement and rotation across the entire team to avoid collisions.
       </figcaption>
@@ -522,7 +533,7 @@
       <button class="copy" type="button" id="copy-bib">Copy</button>
       <pre class="bibtex" id="bib">@article{teamfield2026,
   title   = {TeamField: Reinforcement Learning for Humanoid Teams with Cooperative Motion Fields},
-  author  = {First Author and Second Author and Third Author},
+  author  = {Jinwoo Jang and Jaewon Lee and Mangyu Kong and Minsu Jeon and HyungGi Jo and Euntai Kim},
   journal = {arXiv preprint},
   year    = {2026}
 }</pre>

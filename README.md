@@ -28,19 +28,22 @@ Then open http://localhost:8000.
 
 ## Before publishing
 
-Every place to edit is marked `EDIT` in `index.html`:
+Every place still to edit is marked `EDIT` in `index.html`:
 
-- authors, their links, and affiliations;
-- the resource buttons (Paper, Supplementary, Code, CarryBench): replace a `<span class="btn is-soon">` with `<a class="btn" href="...">` once the link exists;
-- the BibTeX entry;
-- the venue line, which stays out until the paper is accepted;
-- the two link-preview image URLs (`og:image`, `twitter:image`) in the head, which need absolute URLs once the page has its address.
+- the resource buttons (Paper, arXiv, Supplementary, Code, CarryBench): replace a `<span class="btn is-soon">` with `<a class="btn" href="...">` once the link exists. The Paper button keeps its "under review" badge, which names no venue, until the paper is accepted;
+- the BibTeX entry, which gets the arXiv identifier once it exists;
+- the venue line, which stays out until the paper is accepted; when it goes in, the Paper button's "under review" badge comes out.
+
+Author names can link to homepages: wrap a name in `<a href="...">`. The link-preview tags in the head (`og:url`, `og:image`, `twitter:image`) point at `https://jinxxo-j.github.io/TeamField/` and must change if the page moves.
 
 ## Publish with GitHub Pages
 
-1. Create a public repository (for example `TeamField`) and push this folder to its `main` branch.
-2. In the repository, open Settings, then Pages, and choose "Deploy from a branch" with `main` and `/ (root)`.
-3. The page appears at `https://<user>.github.io/<repository>/` after a minute or two.
+The repository `jinxxo-j/TeamField` starts private, with Pages off.
+
+1. Push the finished page to `main`.
+2. In the repository, open Settings, then General, and under "Danger Zone" change the visibility to Public. The whole commit history becomes public with it.
+3. Open Settings, then Pages, and choose "Deploy from a branch" with `main` and `/ (root)`.
+4. The page appears at `https://jinxxo-j.github.io/TeamField/` after a minute or two.
 
 The videos are about 81 MB in total, well below GitHub's limits (100 MB per file, 1 GB per Pages site).
 

@@ -60,7 +60,7 @@
     { cat: 'indoor', file: 'InteriorGS_3', title: 'InteriorGS, scene 3', desc: 'An InteriorGS test scene.' },
     { cat: 'gen', file: 'LongTable', title: 'Long table', desc: 'A 3.0 × 1.2 m table. All policies were trained only with the 2.0 × 1.2 m table.' },
     { cat: 'gen', file: 'LargeTable', title: 'Large table', desc: 'A 3.0 × 1.4 m table. All policies were trained only with the 2.0 × 1.2 m table.' },
-    { cat: 'gen', file: 'FourHumanoids', title: 'Four humanoids', desc: 'A team of four. All policies were trained only with eight humanoids. TeamField uses the paper’s nominal speed in this clip.' },
+    { cat: 'gen', file: 'FourHumanoids', title: 'Four humanoids', desc: 'A team of four. All policies were trained only with eight humanoids.' },
     { cat: 'gen', file: 'SixHumanoids', title: 'Six humanoids', desc: 'A team of six. All policies were trained only with eight humanoids.' },
     { cat: 'gen', file: 'LongCourse', title: 'Long course', desc: 'A long in-domain test course with several consecutive challenges.' },
   ];
