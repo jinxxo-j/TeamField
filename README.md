@@ -8,23 +8,29 @@ Plain HTML, CSS and JavaScript with no build step, served as is by GitHub Pages.
 ```
 index.html              the page
 static/css/style.css    styles
-static/js/main.js       video gallery and result charts
+static/js/main.js       video gallery with its time bar, result charts
 static/images/          figures (rendered from the paper's PDF figures), favicon, link-preview image og.jpg
 static/videos/          22 comparison videos (H.264, 1920x1080)
 static/posters/         one frame per video, shown before it plays
 static/thumbs/          gallery thumbnails (TeamField's panel of each video)
+tools/serve.py          local preview server that answers range requests, as GitHub Pages does
 .nojekyll               tells GitHub Pages to serve the files without Jekyll
 ```
 
 External resources: the Inter font (Google Fonts) and KaTeX 0.16.11 (jsDelivr) for the equations.
 
+The time bar under the player moves all four panels of a video through time. Its marks come from `ev` in each entry of
+`VIDEOS` in `static/js/main.js`: the times (s) at which the Contact labels of TeamHOI, HumanoidPF and HOTICE and the
+Success label of TeamField first appear in that clip, read from its frames. Update them if a clip is replaced.
+
 ## Preview locally
 
 ```bash
-python3 -m http.server 8000
+python3 tools/serve.py
 ```
 
-Then open http://localhost:8000.
+Then open http://localhost:8000. `python3 -m http.server` also serves the page, but it ignores range requests, so the
+browser cannot seek in a video it has not fully loaded and the time bar stalls.
 
 ## Before publishing
 

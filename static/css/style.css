@@ -168,7 +168,67 @@ figure { margin: 0; }
   border-radius: 14px; overflow: hidden;
   background: #11151E; box-shadow: var(--shadow);
 }
-.player video { width: 100%; height: 100%; object-fit: contain; background: #11151E; }
+.player video { width: 100%; height: 100%; object-fit: contain; background: #11151E; cursor: pointer; }
+
+/* time bar under the player: drag to move the four panels through time; marks = first contacts and TeamField's arrival */
+.timeline { display: flex; align-items: center; gap: 12px; margin-top: 10px; }
+.tl-btn {
+  flex: none; width: 38px; height: 38px; padding: 0; border-radius: 50%;
+  border: 1px solid var(--line); background: #fff; color: var(--ink);
+  display: grid; place-items: center; cursor: pointer;
+}
+.tl-btn:hover { border-color: #C9CFDA; }
+.tl-btn svg { width: 18px; height: 18px; fill: currentColor; }
+.tl-btn .i-pause, .tl-btn.is-playing .i-play { display: none; }
+.tl-btn.is-playing .i-pause { display: block; }
+.tl-track { position: relative; flex: 1; min-width: 0; height: 48px; }
+.tl-track input[type=range] {
+  -webkit-appearance: none; appearance: none; background: transparent; cursor: pointer;
+  position: absolute; left: 0; right: 0; bottom: 4px; width: 100%; height: 20px; margin: 0; --p: 0%;
+}
+.tl-track input[type=range]:focus { outline: none; }
+.tl-track input[type=range]::-webkit-slider-runnable-track {
+  height: 6px; border-radius: 999px; background: linear-gradient(to right, var(--ink) var(--p), #DCE1E9 var(--p));
+}
+.tl-track input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 16px; height: 16px; margin-top: -5px; border-radius: 50%;
+  background: var(--ink); border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(20, 33, 61, .3), 0 1px 3px rgba(20, 33, 61, .25);
+}
+.tl-track input[type=range]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px rgba(79, 127, 191, .45); }
+.tl-track input[type=range]::-moz-range-track { height: 6px; border-radius: 999px; background: #DCE1E9; }
+.tl-track input[type=range]::-moz-range-progress { height: 6px; border-radius: 999px; background: var(--ink); }
+.tl-track input[type=range]::-moz-range-thumb {
+  width: 12px; height: 12px; border-radius: 50%; background: var(--ink); border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(20, 33, 61, .3);
+}
+.tl-marks { position: absolute; left: 8px; right: 8px; bottom: 14px; height: 0; }
+.tl-mark {
+  position: absolute; bottom: 10px; width: 12px; height: 12px; padding: 0; transform: translateX(-50%);
+  border-radius: 50%; background: var(--c); border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(20, 33, 61, .2); cursor: pointer;
+}
+.tl-mark.success { border-radius: 3px; }
+.tl-mark.row1 { bottom: 25px; }
+.tl-mark::before { content: ""; position: absolute; inset: -7px; }
+.tl-mark::after {
+  content: ""; position: absolute; left: 50%; top: 100%; width: 2px; margin-left: -1px; height: 7px;
+  background: var(--c); opacity: .6;
+}
+.tl-mark.row1::after { height: 22px; }
+.tl-mark:hover, .tl-mark:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(79, 127, 191, .45); }
+.tl-time { flex: none; width: 58px; text-align: right; font-size: 14.5px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+.tl-hint { margin: 2px 0 0; text-align: center; font-size: 13.5px; color: var(--faint); }
+.viewer:fullscreen {
+  background: #0B0F17; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 20px;
+}
+.viewer:fullscreen .player, .viewer:fullscreen .timeline { width: min(100%, calc((100vh - 110px) * 16 / 9)); }
+.viewer:fullscreen .player { box-shadow: none; border-radius: 8px; }
+.viewer:fullscreen .tl-hint { display: none; }
+.viewer:fullscreen .tl-time { color: #C3CAD6; }
+.viewer:fullscreen .tl-btn { background: #1A2232; border-color: #2B3548; color: #fff; }
+.viewer:fullscreen .tl-track input[type=range]::-webkit-slider-runnable-track {
+  background: linear-gradient(to right, #fff var(--p), #3A4458 var(--p));
+}
+.viewer:fullscreen .tl-mark { border-color: #0B0F17; }
+@media (max-width: 600px) { .timeline { gap: 8px; } .tl-time { width: 50px; font-size: 13.5px; } }
 .video-caption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 14px 2px 0; }
 .video-caption .vtitle { font-weight: 750; color: var(--ink); font-size: 18px; }
 .video-caption .vtag { font-size: 12.5px; font-weight: 700; color: var(--tf-ink); background: var(--tf-wash); padding: 2px 9px; border-radius: 999px; }

@@ -41,28 +41,28 @@
       desc: 'Larger tables, other team sizes, and a long course, with the same policies.' },
   ];
   const VIDEOS = [
-    { cat: 'id', file: 'ID_width', title: 'Narrow corridor', desc: 'A straight, narrow corridor.' },
-    { cat: 'id', file: 'ID_turn', title: 'Turn', desc: 'One corner with a turn angle of up to 90°.' },
-    { cat: 'id', file: 'ID_sharp', title: 'Sharp turn', desc: 'One corner with a turn angle between 95° and 155°.' },
-    { cat: 'id', file: 'ID_shift', title: 'Shift', desc: 'A block directs the team to one side of the hallway.' },
-    { cat: 'id', file: 'ID_gate', title: 'Gate', desc: 'Blocks on both walls leave a narrow opening.' },
-    { cat: 'id', file: 'ID_island', title: 'Island', desc: 'A free-standing block leaves a gap on one side that is too narrow for the team.' },
-    { cat: 'id', file: 'ID_slalom', title: 'Slalom', desc: 'Two blocks on alternating walls, spaced far apart.' },
-    { cat: 'id', file: 'ID_chicane', title: 'Chicane', desc: 'Two blocks on alternating walls, spaced close together.' },
-    { cat: 'ood', file: 'OOD_double', title: 'Double turn', desc: 'Two successive corners.' },
-    { cat: 'ood', file: 'OOD_blocks', title: 'Blocks', desc: 'Several blocks in a corridor, with passages narrower than the narrowest in-domain test passage.' },
-    { cat: 'ood', file: 'OOD_pillars', title: 'Pillars', desc: 'Free-standing pillars in a hall, with passages narrower than the narrowest in-domain test passage.' },
-    { cat: 'ood', file: 'OOD_zigzag', title: 'Zigzag', desc: 'A sequence of alternating turns.' },
-    { cat: 'indoor', file: 'ProcTHOR_1', title: 'ProcTHOR-10K, house 1', desc: 'A ProcTHOR-10K test house, with its floor plan and furniture enlarged to fit the team.' },
-    { cat: 'indoor', file: 'ProcTHOR_2', title: 'ProcTHOR-10K, house 2', desc: 'A ProcTHOR-10K test house, with its floor plan and furniture enlarged to fit the team.' },
-    { cat: 'indoor', file: 'InteriorGS_1', title: 'InteriorGS, scene 1', desc: 'An InteriorGS test scene.' },
-    { cat: 'indoor', file: 'InteriorGS_2', title: 'InteriorGS, scene 2', desc: 'An InteriorGS test scene.' },
-    { cat: 'indoor', file: 'InteriorGS_3', title: 'InteriorGS, scene 3', desc: 'An InteriorGS test scene.' },
-    { cat: 'gen', file: 'LongTable', title: 'Long table', desc: 'A 3.0 × 1.2 m table. All policies were trained only with the 2.0 × 1.2 m table.' },
-    { cat: 'gen', file: 'LargeTable', title: 'Large table', desc: 'A 3.0 × 1.4 m table. All policies were trained only with the 2.0 × 1.2 m table.' },
-    { cat: 'gen', file: 'FourHumanoids', title: 'Four humanoids', desc: 'A team of four. All policies were trained only with eight humanoids.' },
-    { cat: 'gen', file: 'SixHumanoids', title: 'Six humanoids', desc: 'A team of six. All policies were trained only with eight humanoids.' },
-    { cat: 'gen', file: 'LongCourse', title: 'Long course', desc: 'A long in-domain test course with several consecutive challenges.' },
+    { cat: 'id', file: 'ID_width', title: 'Narrow corridor', desc: 'A straight, narrow corridor.', ev: [5.8, 5.97, 9.5, 14.53] },
+    { cat: 'id', file: 'ID_turn', title: 'Turn', desc: 'One corner with a turn angle of up to 90°.', ev: [3.6, 5.2, 9.4, 15.57] },
+    { cat: 'id', file: 'ID_sharp', title: 'Sharp turn', desc: 'One corner with a turn angle between 95° and 155°.', ev: [7.17, 7.53, 10.67, 28.03] },
+    { cat: 'id', file: 'ID_shift', title: 'Shift', desc: 'A block directs the team to one side of the hallway.', ev: [6.9, 7.17, 12.83, 17.87] },
+    { cat: 'id', file: 'ID_gate', title: 'Gate', desc: 'Blocks on both walls leave a narrow opening.', ev: [4.63, 5.1, 5.97, 17.1] },
+    { cat: 'id', file: 'ID_island', title: 'Island', desc: 'A free-standing block leaves a gap on one side that is too narrow for the team.', ev: [4.73, 8.07, 11.8, 17.07] },
+    { cat: 'id', file: 'ID_slalom', title: 'Slalom', desc: 'Two blocks on alternating walls, spaced far apart.', ev: [4.33, 6.9, 10.17, 22.5] },
+    { cat: 'id', file: 'ID_chicane', title: 'Chicane', desc: 'Two blocks on alternating walls, spaced close together.', ev: [2.47, 4.67, 3.2, 18.5] },
+    { cat: 'ood', file: 'OOD_double', title: 'Double turn', desc: 'Two successive corners.', ev: [4.87, 18.03, 20.33, 24.97] },
+    { cat: 'ood', file: 'OOD_blocks', title: 'Blocks', desc: 'Several blocks in a corridor, with passages narrower than the narrowest in-domain test passage.', ev: [3.53, 7, 8.4, 18] },
+    { cat: 'ood', file: 'OOD_pillars', title: 'Pillars', desc: 'Free-standing pillars in a hall, with passages narrower than the narrowest in-domain test passage.', ev: [3.63, 4.2, 4.77, 13.63] },
+    { cat: 'ood', file: 'OOD_zigzag', title: 'Zigzag', desc: 'A sequence of alternating turns.', ev: [5.4, 4.47, 4.83, 13] },
+    { cat: 'indoor', file: 'ProcTHOR_1', title: 'ProcTHOR-10K, house 1', desc: 'A ProcTHOR-10K test house, with its floor plan and furniture enlarged to fit the team.', ev: [9, 10, 11.77, 24.4] },
+    { cat: 'indoor', file: 'ProcTHOR_2', title: 'ProcTHOR-10K, house 2', desc: 'A ProcTHOR-10K test house, with its floor plan and furniture enlarged to fit the team.', ev: [8.37, 9.03, 9.53, 14] },
+    { cat: 'indoor', file: 'InteriorGS_1', title: 'InteriorGS, scene 1', desc: 'An InteriorGS test scene.', ev: [4.03, 5, 5.33, 9.33] },
+    { cat: 'indoor', file: 'InteriorGS_2', title: 'InteriorGS, scene 2', desc: 'An InteriorGS test scene.', ev: [3.6, 8.17, 8.2, 12.27] },
+    { cat: 'indoor', file: 'InteriorGS_3', title: 'InteriorGS, scene 3', desc: 'An InteriorGS test scene.', ev: [5.83, 6.8, 6.6, 11.73] },
+    { cat: 'gen', file: 'LongTable', title: 'Long table', desc: 'A 3.0 × 1.2 m table. All policies were trained only with the 2.0 × 1.2 m table.', ev: [5.47, 9.1, 11.83, 17.17] },
+    { cat: 'gen', file: 'LargeTable', title: 'Large table', desc: 'A 3.0 × 1.4 m table. All policies were trained only with the 2.0 × 1.2 m table.', ev: [5.63, 6.77, 7.97, 19.9] },
+    { cat: 'gen', file: 'FourHumanoids', title: 'Four humanoids', desc: 'A team of four. All policies were trained only with eight humanoids.', ev: [7.97, 8.7, 9.4, 13.67] },
+    { cat: 'gen', file: 'SixHumanoids', title: 'Six humanoids', desc: 'A team of six. All policies were trained only with eight humanoids.', ev: [8.73, 12.27, 14.3, 21.07] },
+    { cat: 'gen', file: 'LongCourse', title: 'Long course', desc: 'A long in-domain test course with several consecutive challenges.', ev: [5.77, 29.43, 40.3, 45.03] },
   ];
 
   const player = $('#player');
@@ -159,6 +159,143 @@
           player.pause();
         }
       }, { threshold: 0.45 }).observe(player);
+    }
+
+    /* time bar: dragging it moves all four panels through time; marks at each baseline's first contact and TeamField's arrival */
+    const range = $('#tl-range');
+    const timeOut = $('#tl-time');
+    const marksBox = $('#tl-marks');
+    const btnPlay = $('#tl-play');
+    const btnFull = $('#tl-full');
+    const viewer = $('#viewer');
+    if (range && timeOut && marksBox && btnPlay) {
+      // order of the times in each video's ev: TeamHOI, HumanoidPF, HOTICE contact, then TeamField's Success
+      const EVENTS = [
+        { name: 'TeamHOI', what: 'first contact', kind: 'contact', color: 'var(--teamhoi)' },
+        { name: 'HumanoidPF', what: 'first contact', kind: 'contact', color: 'var(--hpf)' },
+        { name: 'HOTICE', what: 'first contact', kind: 'contact', color: 'var(--hotice)' },
+        { name: 'TeamField', what: 'reaches the goal', kind: 'success', color: 'var(--tf)' },
+      ];
+      let dur = 0;
+      let dragging = false;
+      let pending = null;
+      let raf = 0;
+
+      const show = (t) => {
+        const p = dur > 0 ? Math.max(0, Math.min(100, (t / dur) * 100)) : 0;
+        range.value = String(t);
+        range.style.setProperty('--p', `${p}%`);
+        range.setAttribute('aria-valuetext', `${t.toFixed(1)} seconds`);
+        timeOut.textContent = `${t.toFixed(1)} s`;
+      };
+      // one seek at a time: while the video is still seeking, keep only the newest target
+      const seekTo = (t) => {
+        const c = Math.max(0, Math.min(dur || 0, t));
+        show(c);
+        if (player.seeking) { pending = c; return; }
+        pending = null;
+        player.currentTime = c;
+      };
+      player.addEventListener('seeked', () => {
+        if (pending !== null) {
+          const t = pending;
+          pending = null;
+          player.currentTime = t;
+        } else if (!dragging) {
+          show(player.currentTime);
+        }
+      });
+
+      const frame = () => {
+        if (!dragging) show(player.currentTime);
+        raf = player.paused ? 0 : requestAnimationFrame(frame);
+      };
+      const syncButton = () => {
+        btnPlay.classList.toggle('is-playing', !player.paused);
+        btnPlay.setAttribute('aria-label', player.paused ? 'Play' : 'Pause');
+      };
+      player.addEventListener('play', () => { syncButton(); if (!raf) raf = requestAnimationFrame(frame); });
+      player.addEventListener('pause', () => { syncButton(); if (!dragging && pending === null) show(player.currentTime); });
+
+      const drawMarks = () => {
+        marksBox.textContent = '';
+        const ev = current && current.ev;
+        if (!ev || !(dur > 0)) return;
+        const width = marksBox.clientWidth || 1;
+        const lastX = [-1e9, -1e9];
+        EVENTS.map((e, i) => Object.assign({ t: ev[i] }, e))
+          .filter((e) => typeof e.t === 'number')
+          .sort((a, b) => a.t - b.t)
+          .forEach((e) => {
+            const x = (e.t / dur) * width;
+            const row = x - lastX[0] >= 16 ? 0 : (x - lastX[1] >= 16 ? 1 : 0);
+            lastX[row] = x;
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = `tl-mark ${e.kind}${row ? ' row1' : ''}`;
+            b.style.left = `${(e.t / dur) * 100}%`;
+            b.style.setProperty('--c', e.color);
+            b.title = `${e.name}: ${e.what}`;
+            b.setAttribute('aria-label', `Go to ${e.name}: ${e.what}`);
+            b.addEventListener('click', () => { started = true; player.pause(); seekTo(e.t + 0.1); });
+            marksBox.appendChild(b);
+          });
+      };
+      if ('ResizeObserver' in window) new ResizeObserver(drawMarks).observe(marksBox);
+
+      const fromMetadata = () => {
+        dur = player.duration || 0;
+        range.max = String(dur);
+        drawMarks();
+        show(player.currentTime);
+      };
+      player.addEventListener('loadstart', () => { dur = 0; pending = null; marksBox.textContent = ''; show(0); });
+      player.addEventListener('loadedmetadata', fromMetadata);
+      if (player.readyState >= 1) fromMetadata();
+
+      const toggle = () => {
+        if (player.paused) { started = true; play(); } else player.pause();
+      };
+      btnPlay.addEventListener('click', toggle);
+      player.addEventListener('click', toggle);
+
+      // dragging pauses the video and leaves it at the chosen moment
+      // a user who has touched the time bar keeps control: the scroll-in autoplay no longer starts the video
+      range.addEventListener('pointerdown', () => { dragging = true; started = true; player.pause(); });
+      range.addEventListener('input', () => { started = true; player.pause(); seekTo(parseFloat(range.value)); });
+      const release = () => { dragging = false; };
+      range.addEventListener('pointerup', release);
+      range.addEventListener('pointercancel', release);
+      range.addEventListener('change', release);
+      range.addEventListener('keydown', (e) => {
+        let step = 0;
+        if (e.key === 'ArrowRight' || e.key === 'ArrowUp') step = e.shiftKey ? 1 : 1 / 30;
+        else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') step = e.shiftKey ? -1 : -1 / 30;
+        else if (e.key === ' ' || e.key === 'k') { e.preventDefault(); toggle(); return; }
+        else return;
+        e.preventDefault();
+        started = true;
+        player.pause();
+        seekTo((pending !== null ? pending : player.currentTime) + step);
+      });
+
+      if (btnFull && viewer) {
+        btnFull.addEventListener('click', () => {
+          const inFull = document.fullscreenElement || document.webkitFullscreenElement;
+          if (inFull) {
+            (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+            return;
+          }
+          const req = viewer.requestFullscreen || viewer.webkitRequestFullscreen;
+          if (req) {
+            const r = req.call(viewer);
+            if (r && r.catch) r.catch(() => {});
+          } else if (player.webkitEnterFullscreen) {
+            player.webkitEnterFullscreen();
+          }
+        });
+      }
+      syncButton();
     }
   }
 

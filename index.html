@@ -156,11 +156,30 @@
       <span class="key"><span class="pill success">Success</span> goal reached</span>
     </div>
 
-    <div class="player">
-      <video id="player" controls muted playsinline loop preload="metadata"
-             poster="static/posters/ID_sharp.jpg" aria-describedby="video-desc">
-        <source src="static/videos/ID_sharp.mp4" type="video/mp4">
-      </video>
+    <div class="viewer" id="viewer">
+      <div class="player">
+        <video id="player" muted playsinline loop preload="metadata"
+               poster="static/posters/ID_sharp.jpg" aria-describedby="video-desc">
+          <source src="static/videos/ID_sharp.mp4" type="video/mp4">
+        </video>
+      </div>
+      <!-- time bar: dragging it moves all four panels through time; the marks are each baseline's first contact and
+           TeamField's arrival, read from the videos (ev in main.js) -->
+      <div class="timeline" id="timeline">
+        <button class="tl-btn" id="tl-play" type="button" aria-label="Play">
+          <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.6-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z"/></svg>
+          <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+        </button>
+        <div class="tl-track">
+          <div class="tl-marks" id="tl-marks"></div>
+          <input type="range" id="tl-range" min="0" max="31.57" step="0.01" value="0" aria-label="Video time">
+        </div>
+        <span class="tl-time" id="tl-time" aria-hidden="true">0.0 s</span>
+        <button class="tl-btn" id="tl-full" type="button" aria-label="Full screen">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2H6v3H4zm11-5h5v5h-2V6h-3V4zM4 15h2v3h3v2H4v-5zm14 0h2v5h-5v-2h3v-3z"/></svg>
+        </button>
+      </div>
+      <p class="tl-hint">Drag the time bar to move all four teams back and forth. The marks show each baseline's first contact and TeamField's arrival.</p>
     </div>
     <div class="video-caption" aria-live="polite">
       <span class="vtitle" id="video-title">Sharp turn</span>
