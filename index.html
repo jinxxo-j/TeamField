@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>TeamField: Reinforcement Learning for Humanoid Teams with Cooperative Motion Fields</title>
-  <meta name="description" content="TeamField models a carried object and all humanoids carrying it as one rigid body, plans the team's translation and rotation through collision-free space, and trains a shared policy to follow per-humanoid velocity commands. With CarryBench, a benchmark for cooperative carrying through narrow passages, sharp corners, and clutter.">
+  <meta name="description" content="TeamField models a carried object and all humanoids carrying it as one rigid body, plans the team's translation and rotation through collision-free space, and trains a shared policy to follow per-humanoid velocity commands. We also introduce CarryBench, a benchmark for cooperative carrying through narrow passages, sharp corners, and cluttered environments.">
 
   <!-- Link previews. Most sites need absolute image URLs; these point at the GitHub Pages address
        and must change if the page moves. -->
@@ -102,7 +102,7 @@
   <div class="container">
     <figure class="figure">
       <img src="static/images/teaser.jpg" width="2400" height="756" fetchpriority="high"
-           alt="Four methods carrying a table at a sharp corner (top) and around a corner (bottom). TeamHOI, HumanoidPF, and HOTICE touch a wall; TeamField turns the whole team and passes.">
+           alt="Four methods carrying a table at a sharp corner (top) and around a corner (bottom). TeamHOI, HumanoidPF, and HOTICE touch a wall, while TeamField turns the whole team and passes.">
       <figcaption>
         <strong>TeamField</strong> is the first reinforcement learning framework for humanoid collaboration in challenging environments.
         We show TeamField with prior methods in scenarios that require precise team motion.
@@ -136,8 +136,8 @@
     <h2 class="section-title">Videos</h2>
     <p class="section-lead">
       Each video shows TeamHOI, HumanoidPF, HOTICE, and TeamField on the same test episode.
-      A baseline's panel stops at its first contact. TeamField's panel shows Success when the team reaches the goal.
-      In all 22 videos, the three baselines make contact and TeamField reaches the goal without contact.
+      A baseline's panel stops at its first contact, and TeamField's panel shows Success when the team reaches the goal.
+      In all 22 videos, the three baselines make contact, and TeamField reaches the goal without contact.
     </p>
 
     <div class="tabs" role="tablist" aria-label="Video categories" id="video-tabs"></div>
@@ -198,9 +198,9 @@
 
     <div class="split">
       <div>
-        <h3 class="sub-title">Why guide the whole team?</h3>
+        <h3 class="sub-title">Motivation</h3>
         <p>
-          <strong>Safe space for the entire team.</strong>
+          <strong>Safe navigation space for the entire team.</strong>
           Even when the object fits through a narrow passage, the humanoids carrying it still risk hitting the walls,
           and whether the team fits depends on how it is oriented.
           Guidance at individual body points is not enough to assess safe passage for the entire team.
@@ -218,7 +218,7 @@
       </div>
       <figure class="figure">
         <img src="static/images/heading.jpg" width="1300" height="1069" loading="lazy" decoding="async"
-             alt="(a) Guidance before a left corner for TeamHOI, HOTICE and TeamField. (b) Heading change over five metres of straight route. (c) Turn divided by corner angle for left and right corners.">
+             alt="(a) Guidance before a left corner for TeamHOI, HOTICE and TeamField. (b) Heading change over five meters of straight route. (c) Turn divided by corner angle for left and right corners.">
         <figcaption>
           <strong>Effect of guidance on the table's heading.</strong>
           Fine-tuned with a waypoint (TeamHOI) or point fields (HOTICE), teams let the table drift clockwise (b) and turn the wrong way at left corners (c).
@@ -230,7 +230,7 @@
     <h3 class="sub-title" style="margin-top: 64px">Overview</h3>
     <figure class="figure framed">
       <img src="static/images/overview.jpg" width="2400" height="973" loading="lazy" decoding="async"
-           alt="Overview of TeamField: (a) team footprint, (b) free configurations at several headings, (c) cost-to-go over the course, (d) the twist at the team's configuration and the humanoids' velocity commands, (e) Stage 1 command skills in open space, (f) Stage 2 TeamField commands in a cluttered course, (g) policy inputs.">
+           alt="Overview of TeamField. The panels show (a) the team footprint, (b) free configurations at several headings, (c) the cost-to-go over the course, (d) the twist at the team's configuration and the humanoids' velocity commands, (e) Stage 1 command skills in open space, (f) Stage 2 TeamField commands in a cluttered course, and (g) the policy inputs.">
       <figcaption>
         <strong>Overview of TeamField.</strong>
         Once per environment, TeamField finds the free configurations \((x, y, \theta)\) of the measured team footprint \(\mathcal{F}\) (a, b) and their cost-to-go \(D\) (c).
@@ -257,14 +257,15 @@
         <span class="when">once per map</span>
         <div class="num">2</div>
         <h4>Team cost-to-go</h4>
-        <p>Path length counts translation and rotation together, with \(\rho\) the team's radius of gyration:</p>
-        <div class="eq">$$ds^2 = dx^2 + dy^2 + \rho^2\, d\theta^2.$$</div>
+        <p>We measure path length with the metric \(G = \mathrm{diag}(1, 1, \rho^2)\), so that</p>
+        <div class="eq">$$ds^2 = dx^2 + dy^2 + \rho^2\, d\theta^2,$$</div>
         <p>
+          where \(\rho\) is the team's radius of gyration. A turn of 1 rad thus counts as a translation of \(\rho\).
           A clearance cost \(f(q)\) keeps paths away from obstacles where there is room and lets them pass through narrow feasible gaps.
           The cost-to-go \(D\) solves the eikonal equation
         </p>
         <div class="eq">$$\|\nabla D(q)\|_{G^{-1}} = f(q) \ \ \text{in } \mathcal{C}_{\mathrm{free}},$$</div>
-        <p>with \(D = 0\) at the goal, solved once per environment with an iterative upwind solver.</p>
+        <p>with \(D = 0\) at the goal. We solve it once per environment with an iterative upwind solver.</p>
       </article>
       <article class="step">
         <span class="when">every step</span>
@@ -293,8 +294,8 @@
         <span class="tag">Stage 1</span>
         <h4>Command skills in open space</h4>
         <p>
-          With the object already lifted, the team follows sampled team commands: stopping, turning in place, straight walking, slow walking,
-          and turning while walking in any direction. Rewards track each humanoid's walking velocity and the object's turning rate.
+          With the object already lifted, the policy learns to follow team commands sampled every few seconds. They include stopping, turning in place,
+          straight walking, slow walking, and turning while walking in any direction. Rewards track each humanoid's walking velocity and the object's turning rate.
         </p>
       </div>
       <div class="stage">
@@ -340,14 +341,6 @@
         A hallway has a block on one wall (shift), on both (gate), a free-standing one (island), or two on opposite walls, far apart (slalom) or close (chicane).
       </figcaption>
     </figure>
-
-    <div class="prose" style="margin-top: 30px">
-      <p>
-        <strong>Indoor scenes.</strong>
-        We also evaluate on unseen indoor scenes from ProcTHOR-10K, enlarged by 2.5 and 3 to accommodate the team, and from InteriorGS, at its original size and enlarged by 2.
-        Start-goal pairs have geodesic distances from 8 to 30 m, and every tested episode is certified team-passable.
-      </p>
-    </div>
   </div>
 </section>
 
@@ -356,14 +349,14 @@
   <div class="container">
     <h2 class="section-title">Results</h2>
     <p class="section-lead">
-      SR is the contact-free success rate: the object must reach within 3 cm of the goal in the time limit,
-      with no contact during navigation or the 5 s after arrival.
+      SR is the contact-free success rate. An episode succeeds when the object comes within 3 cm of the goal before the time limit,
+      with no contact during navigation or in the 5 s after arrival.
       Contact occurs when a body or table point stays within 1 cm of an obstacle for two steps.
     </p>
 
     <h3 class="sub-title">CarryBench</h3>
     <p class="sub-lead">
-      TeamHOI<sub>pre</sub> is the released TeamHOI policy. TeamHOI fine-tunes it with waypoint guidance and contact penalties.
+      TeamHOI<sub>pre</sub> is the released TeamHOI policy, and TeamHOI fine-tunes it with waypoint guidance and contact penalties.
       HumanoidPF and HOTICE adapt point-field guidance to the carrying team. All fine-tuned methods share the base reward, the KL penalty,
       the training courses, 4000 training epochs, and checkpoint selection. TeamField achieves a success rate above 99% on both test sets.
     </p>
@@ -407,7 +400,9 @@
 
     <h3 class="sub-title">Indoor scenes from public datasets</h3>
     <p class="sub-lead">
-      On unseen ProcTHOR-10K and InteriorGS scenes, TeamField improves the success rate by 22.1 to 38.4 percentage points over the best baseline in each setting.
+      Beyond CarryBench, we also evaluate on unseen indoor scenes from ProcTHOR-10K, enlarged by 2.5 and 3 to accommodate the team, and from InteriorGS, at its original size and enlarged by 2.
+      Start-goal pairs have geodesic distances from 8 to 30 m, and every tested episode is certified team-passable.
+      On these scenes, TeamField improves the success rate by 22.1 to 38.4 percentage points over the best baseline in each setting.
     </p>
     <div class="chart-grid four" id="chart-indoor"></div>
     <button class="toggle-table" type="button" aria-expanded="false" aria-controls="table-indoor">Show as table</button>
@@ -434,7 +429,7 @@
     <div class="two-figs">
       <figure class="figure framed">
         <img src="static/images/cmp_ood.jpg" width="1500" height="852" loading="lazy" decoding="async"
-             alt="HOTICE (top) and TeamField (bottom) on out-of-domain pillars, double turn and blocks layouts. HOTICE touches an obstacle in each; TeamField passes.">
+             alt="HOTICE (top) and TeamField (bottom) on out-of-domain pillars, double turn and blocks layouts. HOTICE touches an obstacle in each, while TeamField passes.">
         <figcaption>
           <strong>Comparison of HOTICE and TeamField on OOD test layouts.</strong>
           HOTICE (top) turns the table between pillars and blocks and cuts the corner of the double turn, touching them (star).
@@ -443,7 +438,7 @@
       </figure>
       <figure class="figure framed">
         <img src="static/images/cmp_indoor.jpg" width="1500" height="711" loading="lazy" decoding="async"
-             alt="HOTICE (left) and TeamField (right) in a ProcTHOR-10K house (top) and an InteriorGS scene (bottom). HOTICE touches furniture; TeamField passes.">
+             alt="HOTICE (left) and TeamField (right) in a ProcTHOR-10K house (top) and an InteriorGS scene (bottom). HOTICE touches furniture, while TeamField passes.">
         <figcaption>
           <strong>Comparison of HOTICE (left) and TeamField (right) on indoor test scenes.</strong>
           ProcTHOR-10K (top) and InteriorGS (bottom). HOTICE cuts a corner (top) or turns the table between pieces of furniture (bottom),
@@ -454,7 +449,7 @@
 
     <h3 class="sub-title">Other tables and team sizes</h3>
     <p class="sub-lead">
-      Larger tables and four- or six-person teams, without retraining. TeamField recomputes the footprint \(\mathcal{F}\) for each geometry.
+      We test larger tables and four- or six-person teams without retraining. TeamField recomputes the footprint \(\mathcal{F}\) for each geometry.
       Planning a feasible table heading before a turn is more effective than independently avoiding obstacles at sampled points.
     </p>
     <div class="table-wrap">

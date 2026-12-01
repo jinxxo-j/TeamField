@@ -32,13 +32,13 @@
   /* ------------------------------------------------------------------ videos */
   const CATS = [
     { id: 'id', name: 'In-domain courses', tag: 'In-domain test layout',
-      desc: 'New test layouts of the eight course types seen in training.' },
+      desc: 'Unseen layouts of the eight course types used in training.' },
     { id: 'ood', name: 'Out-of-domain courses', tag: 'Out-of-domain test layout',
-      desc: 'Course types held out from training.' },
+      desc: 'Four new course types that never appear in training.' },
     { id: 'indoor', name: 'Indoor scenes', tag: 'Indoor test scene',
       desc: 'Test scenes from ProcTHOR-10K and InteriorGS, unseen in training.' },
     { id: 'gen', name: 'Other tables and teams', tag: 'Without retraining',
-      desc: 'Larger tables, other team sizes, and a long course, with the same policies.' },
+      desc: 'Larger tables, other team sizes, and a long course.' },
   ];
   const VIDEOS = [
     { cat: 'id', file: 'ID_width', title: 'Narrow corridor', desc: 'A straight, narrow corridor.', ev: [5.8, 5.97, 9.5, 14.53] },
