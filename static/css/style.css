@@ -106,8 +106,9 @@ section.alt { background: var(--soft); }
 .affils span { margin: 0 10px; white-space: nowrap; }
 .footnote { color: var(--faint); font-size: 14px; margin: 4px 0 0; }
 
-/* max-width splits the seven buttons into rows of four and three instead of leaving one or two alone */
-.links { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; max-width: 860px; margin: 28px auto 0; }
+/* max-width splits the six buttons into two rows of three instead of four and two
+   (a row of three needs about 500 px, a row of four about 670 px) */
+.links { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; max-width: 580px; margin: 28px auto 0; }
 .btn {
   display: inline-flex; align-items: center; gap: 8px;
   padding: 10px 18px; border-radius: 999px;

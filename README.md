@@ -36,7 +36,7 @@ browser cannot seek in a video it has not fully loaded and the time bar stalls.
 
 Every place still to edit is marked `EDIT` in `index.html`:
 
-- the resource buttons (Paper, arXiv, Supplementary, Code, CarryBench): replace a `<span class="btn is-soon">` with `<a class="btn" href="...">` once the link exists. The Paper button keeps its "under review" badge, which names no venue, until the paper is accepted;
+- the resource buttons (Paper, arXiv, Code, CarryBench): replace a `<span class="btn is-soon">` with `<a class="btn" href="...">` once the link exists. The Paper button keeps its "under review" badge, which names no venue, until the paper is accepted;
 - the BibTeX entry, which gets the arXiv identifier once it exists;
 - the venue line, which stays out until the paper is accepted; when it goes in, the Paper button's "under review" badge comes out.
 
