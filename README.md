@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="https://jinxxo-j.github.io/TeamField/"><img src="https://img.shields.io/badge/Project%20Page-TeamField-4F7FBF?style=flat-square" alt="Project page"></a>&nbsp;
-  <img src="https://img.shields.io/badge/arXiv-coming%20soon-b31b1b?logo=arxiv&logoColor=white&style=flat-square" alt="arXiv: coming soon">
+  <a href="https://arxiv.org/abs/2612.01924"><img src="https://img.shields.io/badge/arXiv-2612.01924-b31b1b?logo=arxiv&logoColor=white&style=flat-square" alt="arXiv 2612.01924"></a>
 </p>
 
 <p align="center">
@@ -42,10 +42,10 @@ The project page is kept on the [`website`](https://github.com/jinxxo-j/TeamFiel
 ## Citation
 
 ```bibtex
-@article{teamfield2026,
+@article{jang2026teamfield,
   title   = {TeamField: Reinforcement Learning for Humanoid Teams with Cooperative Motion Fields},
   author  = {Jinwoo Jang and Jaewon Lee and Mangyu Kong and Minsu Jeon and HyungGi Jo and Euntai Kim},
-  journal = {arXiv preprint},
+  journal = {arXiv preprint arXiv:2612.01924},
   year    = {2026}
 }
 ```
